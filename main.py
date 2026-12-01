@@ -38,6 +38,9 @@ def main() -> int:
         print("FAIL: entry must be a single text block", file=sys.stderr)
         return 1
     data = text.encode("utf-8")
+    if any(ord(ch) < 32 for ch in text):
+        print("FAIL: entry contains control characters", file=sys.stderr)
+        return 1
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "entry.txt")
